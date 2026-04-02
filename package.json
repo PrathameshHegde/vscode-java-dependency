@@ -241,6 +241,10 @@
         "category": "Java",
         "icon": "$(add)"
       },
+        {
+      "command": "java.view.package.revealFileInVSCode",
+      "title": "%contributes.commands.java.view.package.revealFileInVSCode%"
+        },
       {
         "command": "java.project.addLibraries",
         "title": "%contributes.commands.java.project.addLibraries%",
@@ -790,6 +794,11 @@
           "command": "java.view.package.revealInProjectExplorer",
           "when": "resourceExtname == .java && java:serverMode == Standard",
           "group": "2_files@100"
+        },
+        {
+          "command": "java.view.package.revealFileInVSCode",
+          "when": "view == javaProjects",
+          "group": "navigation"
         }
       ],
       "view/title": [

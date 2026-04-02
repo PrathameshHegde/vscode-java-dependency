@@ -187,3 +187,5 @@ export async function executeJavaExtensionCommand(commandName: string, ...rest: 
     // TODO: need to handle error and trace telemetry
     return commands.executeCommand(commandName, ...rest);
 }
+
+

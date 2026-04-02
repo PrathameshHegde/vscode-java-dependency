@@ -53,6 +53,9 @@ async function activateExtension(_operationId: string, context: ExtensionContext
     context.subscriptions.push(tasks.registerTaskProvider(DeprecatedExportJarTaskProvider.type, new DeprecatedExportJarTaskProvider()));
     context.subscriptions.push(tasks.registerTaskProvider(BuildArtifactTaskProvider.exportJarType, new BuildArtifactTaskProvider()));
     context.subscriptions.push(tasks.registerTaskProvider(BuildTaskProvider.type, new BuildTaskProvider()));
+   
+    context.subscriptions.push(revealInVSCodeCmd);
+
     context.subscriptions.push(instrumentOperationAsVsCodeCommand(Commands.VIEW_MENUS_FILE_NEW_JAVA_CLASS, newJavaFile));
     context.subscriptions.push(window.onDidChangeActiveTextEditor((e: TextEditor | undefined) => {
         setContextForReloadProject(e?.document);
@@ -141,3 +144,13 @@ function setContextForReloadProject(document: TextDocument | undefined): void {
     }
     contextManager.setContextValue(Context.RELOAD_PROJECT_ACTIVE, false);
 }
+
+    const revealInVSCodeCmd = commands.registerCommand(
+    "java.view.package.revealFileInVSCode",
+    async (uri: Uri) => {
+        if (uri) {
+            await commands.executeCommand("workbench.view.explorer");
+            await commands.executeCommand("revealInExplorer", uri);
+        }
+    }
+);
